@@ -1,6 +1,10 @@
 import { FaqList } from "@/components/FaqList";
+import { HowItWorksStrip } from "@/components/HowItWorksStrip";
 import { JsonLd } from "@/components/JsonLd";
+import { PhotoNote } from "@/components/PhotoNote";
 import { QuoteForm } from "@/components/QuoteForm";
+import { SitePhoto } from "@/components/SitePhoto";
+import { PHOTOS } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -30,7 +34,9 @@ export default function HowItWorksPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "How it works", path: "/how-it-works" }])} />
       <JsonLd data={faqSchema(faqs)} />
-      <section className="hero">
+      <section className="hero-photo">
+        <SitePhoto photo={PHOTOS["crack-inspect"]} sizes="100vw" priority className="hero-media" />
+        <div className="hero-shade" />
         <div className="wrap hero-grid">
           <div>
             <p className="kicker">How it works</p>
@@ -42,8 +48,20 @@ export default function HowItWorksPage() {
           <QuoteForm pagePath="/how-it-works" />
         </div>
       </section>
+      <HowItWorksStrip />
       <section className="section">
         <div className="wrap">
+          <div className="compare-grid">
+            <figure className="photo-card">
+              <SitePhoto photo={PHOTOS["brick-crack"]} sizes="(max-width: 860px) 100vw, 50vw" />
+              <figcaption>Start with what you can see: cracks, gaps, and doors that changed.</figcaption>
+            </figure>
+            <figure className="photo-card">
+              <SitePhoto photo={PHOTOS["pier-install"]} sizes="(max-width: 860px) 100vw, 50vw" />
+              <figcaption>A local contractor, not this site, decides whether repair work is needed.</figcaption>
+            </figure>
+          </div>
+          <PhotoNote />
           <h2>The steps</h2>
           <ol>
             <li>Enter the property ZIP code and describe the issue, property type, timeline, and whether you own the home.</li>

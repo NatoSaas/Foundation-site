@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqList } from "@/components/FaqList";
+import { HowItWorksStrip } from "@/components/HowItWorksStrip";
 import { JsonLd } from "@/components/JsonLd";
+import { PhotoNote } from "@/components/PhotoNote";
 import { QuoteForm } from "@/components/QuoteForm";
+import { SitePhoto } from "@/components/SitePhoto";
 import { allCities, getCity } from "@/lib/cities";
 import { COST_CAVEAT } from "@/lib/costs";
+import { PHOTOS, photoForCity } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
@@ -27,6 +31,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   if (!city) notFound();
   const path = `/locations/${city.slug}`;
   const nearby = city.nearby.map((item) => getCity(item)).filter((item) => item !== undefined);
+  const photo = photoForCity(city.slug);
 
   return (
     <>
@@ -37,7 +42,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       ])} />
       <JsonLd data={serviceSchema(`Foundation repair quotes in ${city.name}, TX`, city.description, path)} />
       <JsonLd data={faqSchema(city.faqs)} />
-      <section className="hero">
+      <section className="hero-photo">
+        <SitePhoto photo={photo} sizes="100vw" priority className="hero-media" />
+        <div className="hero-shade" />
         <div className="wrap hero-grid">
           <div>
             <p className="kicker">{city.county} · {city.region}</p>
@@ -47,8 +54,20 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <QuoteForm pagePath={path} citySlug={city.slug} />
         </div>
       </section>
+      <HowItWorksStrip />
       <section className="section">
         <div className="wrap">
+          <div className="compare-grid">
+            <figure className="photo-card">
+              <SitePhoto photo={PHOTOS["clay-soil"]} sizes="(max-width: 860px) 100vw, 50vw" />
+              <figcaption>Dry clay can shrink and leave gaps that later fill with water.</figcaption>
+            </figure>
+            <figure className="photo-card">
+              <SitePhoto photo={PHOTOS["sticking-door"]} sizes="(max-width: 860px) 100vw, 50vw" />
+              <figcaption>Sticking doors and uneven gaps are common reasons to ask for quotes.</figcaption>
+            </figure>
+          </div>
+          <PhotoNote />
           <h2>Soil and site conditions in {city.name}</h2>
           <p>{city.soil}</p>
           <h2>Climate and seasonal movement</h2>

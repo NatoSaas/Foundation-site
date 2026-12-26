@@ -26,3 +26,7 @@ npm run build
 ```
 
 The build generates static HTML for content pages and runs database migrations when `DATABASE_URL` is set.
+
+## Images
+
+Photo sources and licenses are listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md). Site photos are illustrative and are not pictures of repairs performed by this service.

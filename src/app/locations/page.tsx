@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { HowItWorksStrip } from "@/components/HowItWorksStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { QuoteForm } from "@/components/QuoteForm";
+import { SitePhoto } from "@/components/SitePhoto";
 import { citiesByMetro } from "@/lib/cities";
+import { PHOTOS } from "@/lib/images";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 
@@ -16,7 +19,9 @@ export default function LocationsPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Texas cities", path: "/locations" }])} />
-      <section className="hero">
+      <section className="hero-photo">
+        <SitePhoto photo={PHOTOS["city-house"]} sizes="100vw" priority className="hero-media" />
+        <div className="hero-shade" />
         <div className="wrap hero-grid">
           <div>
             <p className="kicker">Texas locations</p>
@@ -28,6 +33,7 @@ export default function LocationsPage() {
           <QuoteForm pagePath="/locations" />
         </div>
       </section>
+      <HowItWorksStrip />
       <section className="section">
         <div className="wrap">
           {groups.map((group) => (

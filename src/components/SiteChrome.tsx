@@ -8,6 +8,7 @@ export function SiteFooter() {
         <div>
           <h2>{SITE_NAME}</h2>
           <p>Fix Texas Foundations helps Texas homeowners request free quotes from local foundation repair contractors. We do not inspect or repair foundations, and we do not guarantee that a contractor will accept a request.</p>
+          <p>Photos on this site are illustrative. They are not pictures of repairs performed by Fix Texas Foundations.</p>
         </div>
         <div>
           <h2>Explore</h2>
