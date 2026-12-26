@@ -22,10 +22,10 @@ export default async function AdminPage() {
       <div className="wrap">
         <h1>Lead access</h1>
           {!adminConfigured() && !adminOpenLocally() ? (
-            <p>Lead access is not configured yet. Set the LEADS_ADMIN_TOKEN secret for this app, then reload this page.</p>
+            <p>Lead access is not configured yet. Set the LEADS_ADMIN_TOKEN environment variable, then reload this page.</p>
           ) : (
             <form className="quote" method="post" action="/api/admin/login">
-              <p>Enter the lead access token from the app secrets. This page is not public.</p>
+              <p>Enter the LEADS_ADMIN_TOKEN value. This page is not public.</p>
               <div className="field">
                 <label htmlFor="token">Access token</label>
                 <input id="token" name="token" type="password" autoComplete="current-password" required />

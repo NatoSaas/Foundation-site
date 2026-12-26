@@ -7,8 +7,7 @@ export function adminConfigured(): boolean {
 }
 
 export function adminOpenLocally(): boolean {
-  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
-  return !published && !adminConfigured();
+  return process.env.NODE_ENV !== "production" && !adminConfigured();
 }
 
 function token(): string {
@@ -52,4 +51,10 @@ export function tokenMatches(candidate: string): boolean {
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
+}
+
+export function cookieSecure(request: Request): boolean {
+  const forwarded = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwarded) return forwarded === "https";
+  return new URL(request.url).protocol === "https:";
 }

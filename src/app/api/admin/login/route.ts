@@ -1,4 +1,4 @@
-import { adminConfigured, cookieName, sessionCookieValue, tokenMatches } from "@/lib/admin-auth";
+import { adminConfigured, cookieName, cookieSecure, sessionCookieValue, tokenMatches } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   if (!tokenMatches(candidate)) {
     return new Response("Access denied.", { status: 401, headers: { "cache-control": "no-store" } });
   }
-  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  const secure = cookieSecure(request) ? "; Secure" : "";
   return new Response(null, {
     status: 303,
     headers: {

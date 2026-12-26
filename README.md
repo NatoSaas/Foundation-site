@@ -9,15 +9,16 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Without `DATABASE_URL`, leads are stored in local PGlite under `.pglite/`.
+Open http://localhost:3000. Without `DATABASE_URL` or `POSTGRES_URL`, leads are stored in local PGlite under `.pglite/`.
 
 ## Leads
 
 Homeowner, contractor, and contact submissions are stored in Postgres with a timestamp, page URL, city slug when present, and consent text version.
 
 - `/admin` lists recent requests and links to a CSV export.
-- On the published app, `/admin` requires the `LEADS_ADMIN_TOKEN` secret.
-- Set `LEAD_WEBHOOK_URL` to an `https` webhook if each new lead should also be posted to GoHighLevel or another system. The site works when that secret is unset.
+- `/admin` and the CSV export require `LEADS_ADMIN_TOKEN`.
+- Set `LEAD_WEBHOOK_URL` to an `https` webhook if each new lead should also be posted to GoHighLevel or another system. The site works when that variable is unset.
+- The `leads` table is created on first use. `npm run migrate` applies `migrations/001_init.sql` when you want to run it yourself.
 
 ## Build
 
@@ -25,7 +26,11 @@ Homeowner, contractor, and contact submissions are stored in Postgres with a tim
 npm run build
 ```
 
-The build generates static HTML for content pages and runs database migrations when `DATABASE_URL` is set.
+The build generates static HTML for content pages. It does not need a database connection.
+
+## Deploy
+
+Vercel settings and environment variables are listed in [DEPLOY.md](DEPLOY.md).
 
 ## Images
 
